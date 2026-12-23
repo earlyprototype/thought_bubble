@@ -176,11 +176,20 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         }
       }));
 
+      const editorialThemes = themeList.filter(t => t.category === 'editorial');
       const newThemes = themeList.filter(t => t.category === 'new');
       const originalThemes = themeList.filter(t => t.category === 'original');
 
       let output = '# Available Themes\n\n';
-      output += '## New Themes (7)\n\n';
+      output += `## Print & Material Themes (${editorialThemes.length})\n\n`;
+      editorialThemes.forEach(t => {
+        output += `- **${t.name}** (${t.id}): ${t.mode} mode\n`;
+        output += `  - Background: ${t.colors.background}\n`;
+        output += `  - Foreground: ${t.colors.foreground}\n`;
+        output += `  - Accent: ${t.colors.accent}\n\n`;
+      });
+
+      output += `## New Themes (${newThemes.length})\n\n`;
       newThemes.forEach(t => {
         output += `- **${t.name}** (${t.id}): ${t.mode} mode\n`;
         output += `  - Background: ${t.colors.background}\n`;

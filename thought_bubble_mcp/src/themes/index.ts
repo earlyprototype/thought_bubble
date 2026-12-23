@@ -27,6 +27,17 @@ export {
   getThemesByCategory,
   getThemesByMode,
   defaultTheme,
+  // Print & Material editorial themes
+  obsidianPine,
+  silverClay,
+  swissCarmine,
+  whiteClaret,
+  chalkMulberry,
+  midnightBronze,
+  civicSpruce,
+  lilacCobalt,
+  glacierLagoon,
+  printMaterialThemes,
   // Individual themes
   tokyoNight,
   dracula,

@@ -28,7 +28,7 @@ A Model Context Protocol (MCP) server that works with your AI assistant to autom
 - **13 layout templates** (sidebar, magazine, presentation, dashboard, minimal, editorial, comparison, briefing, tutorial, scorecard, report, dossier, dialogue)
 - **Section roles** (metric, pull-quote, lead, statement, full-width, supporting) for fine-grained visual control
 - **Density presets** (compact, comfortable, spacious) to match content type
-- **12 curated themes** including Tokyo Night, Dracula, Gruvbox, GitHub, and Solarized
+- **21 curated themes** including 9 Print & Material light editorial themes, Tokyo Night, Dracula, Gruvbox, GitHub, and Solarized
 - **Advanced chart styling** (annotations, curve types, color strategies, emphasis effects, pattern encoding for accessibility)
 - **Live theme switching** - users can change themes without regenerating
 - One-command workflow - just say "visualise this" and your AI handles everything
@@ -324,7 +324,7 @@ Fine-grained visual control for individual sections:
 
 ### Professional Design
 
-- **12 curated themes** - Tokyo Night, Dracula, Gruvbox, Solarized Dark/Light, GitHub Dark/Light, Professional, Creative, Technical, Minimal, Dark
+- **21 curated themes** - 9 Print & Material light editorial themes (Obsidian & Pine, Silver & Clay, Swiss Carmine, White & Claret, Chalk & Mulberry, Midnight & Bronze, Civic Spruce, Lilac & Cobalt, Glacier & Lagoon), Tokyo Night, Dracula, Gruvbox, Solarized Dark/Light, GitHub Dark/Light, Professional, Creative, Technical, Minimal, Dark
 - **Typography pairings** - Theme-specific font combinations (display + body + mono)
 - **Density presets** - Compact (information-dense), comfortable (balanced), spacious (generous whitespace)
 - **Live theme switching** - Users can change themes in the browser without regenerating
@@ -557,14 +557,14 @@ Generates complete self-contained HTML with:
 - **Density presets** (compact, comfortable, spacious)
 - **16+ diagram/chart types** (Mermaid + D3)
 - **Advanced chart options** (annotations, curve types, color strategies, emphasis effects, patterns)
-- **12 themes** with live switching capability
+- **21 themes** with live switching capability
 - **Responsive design** for all devices
 
 ### `generate_mermaid_prompt`
 Returns prompt template to help LLMs generate Mermaid diagram code.
 
 ### `list_themes`
-Lists all 12 available themes with their details (name, mode, category, personality).
+Lists all 21 available themes with their details (name, mode, category, personality).
 
 ### `get_design_guide`
 Retrieves design guide documentation (POV, Typography, Layouts, D3StyleGuide, ColorTheory, Spacing).

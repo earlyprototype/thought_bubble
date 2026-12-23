@@ -99,7 +99,7 @@ export const generateVisualizationSchema = z.object({
   })).describe('Array of selected systems with their diagram specifications'),
   theme: z.enum(getThemeNames() as [ThemeName, ...ThemeName[]])
     .default('tokyo_night')
-    .describe('Use tokyo_night for technical content, dracula for dramatic deep dives, and gruvbox for essays. Use solarized_dark or solarized_light for research, github_light for enterprise documentation, and github_dark for developer guides. Use professional for business reports, dark for presentations, technical for architecture specs, minimal for academic work, and creative for pitches.'),
+    .describe('Use tokyo_night for technical content, dracula for dramatic deep dives, and gruvbox for essays. Use solarized_dark or solarized_light for research, github_light for enterprise documentation, and github_dark for developer guides. Use Print & Material light editorial themes for executive briefs, audits, and print-ready reports: obsidian_pine, silver_clay, swiss_carmine, white_claret, chalk_mulberry, midnight_bronze, civic_spruce, lilac_cobalt, and glacier_lagoon. Use professional for business reports, dark for presentations, technical for architecture specs, minimal for academic work, and creative for pitches.'),
   navigationStyle: z.enum(['sidebar', 'tabs', 'minimal'])
     .default('sidebar')
     .describe('Legacy navigation pattern. Use layout to choose a page template.'),

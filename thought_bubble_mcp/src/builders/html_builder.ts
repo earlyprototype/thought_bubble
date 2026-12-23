@@ -3155,6 +3155,11 @@ function buildDialogueLayout(
  * Build theme switcher HTML
  */
 function buildThemeSwitcher(activeTheme?: string): string {
+  const editorialThemes = Object.entries(themes)
+    .filter(([_, t]) => t.category === 'editorial')
+    .map(([id, t]) => `<option value="${id}"${id === activeTheme ? ' selected' : ''}>${t.name}</option>`)
+    .join('\n            ');
+
   const newThemes = Object.entries(themes)
     .filter(([_, t]) => t.category === 'new')
     .map(([id, t]) => `<option value="${id}"${id === activeTheme ? ' selected' : ''}>${t.name}</option>`)
@@ -3168,6 +3173,9 @@ function buildThemeSwitcher(activeTheme?: string): string {
   return `
   <div class="theme-switcher">
     <select id="theme-select" onchange="setTheme(this.value)">
+      <optgroup label="Print & Material">
+        ${editorialThemes}
+      </optgroup>
       <optgroup label="New Themes">
         ${newThemes}
       </optgroup>

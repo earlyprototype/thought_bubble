@@ -1,15 +1,24 @@
 # thought_bubble Theme Guide
 
-This guide covers all 12 available themes in thought_bubble, including colour palettes, usage recommendations, and customisation options.
+This guide covers all 21 available themes in thought_bubble, including colour palettes, usage recommendations, and customisation options.
 
 ## Theme Overview
 
-thought_bubble includes **12 curated themes**: 7 new visually stunning themes from popular code editors and design systems, plus 5 original themes for comparison and backwards compatibility.
+thought_bubble includes **21 curated themes**: 9 Print & Material light editorial themes built on strict non-brown/non-beige OKLCH grounds with WCAG AAA body ink, 7 developer themes from popular code editors and design systems, plus 5 original themes for backwards compatibility.
 
 ### Quick Reference
 
 | Theme | Mode | Category | Best For |
 |-------|------|----------|----------|
+| Obsidian & Pine | Light | Print & Material | Executive decision briefs, editorial essays |
+| Silver & Clay | Light | Print & Material | Hardware specs, technical instrument panels |
+| Swiss Carmine | Light | Print & Material | Architectural grids, high-contrast posters and reports |
+| White & Claret | Light | Print & Material | Broadsheet narratives, long-form analysis |
+| Chalk & Mulberry | Light | Print & Material | Editorial research, strategy dossiers |
+| Midnight & Bronze | Light | Print & Material | Board papers, financial and operational reviews |
+| Civic Spruce | Light | Print & Material | Compliance audits, statutory records, RFCs |
+| Lilac & Cobalt | Light | Print & Material | Studio specs, architecture workshops |
+| Glacier & Lagoon | Light | Print & Material | Scientific reports, Nordic calm documentation |
 | Tokyo Night | Dark | New | Technical documentation, code-heavy content |
 | Dracula | Dark | New | Creative projects, developer portfolios |
 | Gruvbox | Dark | New | Retro aesthetics, warm comfortable reading |
@@ -22,6 +31,24 @@ thought_bubble includes **12 curated themes**: 7 new visually stunning themes fr
 | Technical | Dark | Original | Technical specifications, API docs |
 | Minimal | Light | Original | Clean, distraction-free reading |
 | Creative | Light | Original | Marketing materials, creative briefs |
+
+---
+
+## Print & Material Themes (9)
+
+Light editorial themes calibrated in OKLCH. Every light ground is strictly pure achromatic white/grey (`R == G == B`) or cool-tinted (`B >= R, G`) with WCAG AAA body contrast (`>= 12:1`) and AA accent/muted contrast (`>= 4.5:1`).
+
+| ID | Name | Ground | Ink | Accent | Display / Body / Mono |
+|----|------|--------|-----|--------|-----------------------|
+| `obsidian_pine` | Obsidian & Pine | `#FAFAFC` | `#0C0D10` | `#1A634C` | Plus Jakarta Sans / Inter / Geist Mono |
+| `silver_clay` | Silver & Clay | `#F2F3F5` | `#16171A` | `#933E29` | Albert Sans / Albert Sans / Fira Code |
+| `swiss_carmine` | Swiss Carmine | `#FFFFFF` | `#0D0D0F` | `#9C3133` | Plus Jakarta Sans / Inter / Geist Mono |
+| `white_claret` | White & Claret | `#FFFFFF` | `#19181F` | `#872745` | Newsreader / STIX Two Text / IBM Plex Mono |
+| `chalk_mulberry` | Chalk & Mulberry | `#FFFFFF` | `#1A1722` | `#6E2E68` | Fraunces / Inter / Geist Mono |
+| `midnight_bronze` | Midnight & Bronze | `#F3F5F9` | `#101B30` | `#1E3F7A` | Mona Sans / Instrument Sans / IBM Plex Mono |
+| `civic_spruce` | Civic Spruce | `#F4F5F7` | `#12161A` | `#1E5942` | Inter / Inter / IBM Plex Mono |
+| `lilac_cobalt` | Lilac & Cobalt | `#F5F3FA` | `#161426` | `#34468C` | Space Grotesk / Space Grotesk / Geist Mono |
+| `glacier_lagoon` | Glacier & Lagoon | `#EFF4F9` | `#112433` | `#1D5E73` | DM Sans / DM Sans / Geist Mono |
 
 ---
 
@@ -256,7 +283,7 @@ Each theme follows this structure:
 interface ThemeTokens {
   id: string;           // 'tokyo_night'
   name: string;         // 'Tokyo Night'
-  category: 'new' | 'original';
+  category: 'editorial' | 'new' | 'original';
   mode: 'dark' | 'light';
   
   core: {

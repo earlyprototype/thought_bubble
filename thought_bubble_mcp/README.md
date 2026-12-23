@@ -10,7 +10,7 @@ This MCP server enables AI assistants (Claude, ChatGPT, Cursor) to analyse docum
 - **13 Layout Templates**: Sidebar, magazine, presentation, dashboard, minimal, editorial, comparison, briefing, tutorial, scorecard, report, dossier, dialogue
 - **Section Roles**: Metric, pull-quote, lead, statement, full-width, supporting for fine-grained visual control
 - **Density Presets**: Compact, comfortable, spacious to match content type
-- **12 Curated Themes**: 7 new stunning themes (Tokyo Night, Dracula, Gruvbox, Solarized, GitHub) + 5 original themes
+- **21 Curated Themes**: 9 Print & Material light editorial themes + 7 editor themes (Tokyo Night, Dracula, Gruvbox, Solarized, GitHub) + 5 original themes
 - **Advanced Chart Capabilities**: Annotations, curve types (smooth/natural/sharp/step), color strategies (categorical/sequential/diverging/monochrome), emphasis effects (glow/shadow/lift), pattern encoding for accessibility
 - **Self-Contained Output**: No CDN dependencies - works completely offline
 - **Live Theme Switching**: Users can switch themes in the browser without regenerating
@@ -32,7 +32,7 @@ This MCP server enables AI assistants (Claude, ChatGPT, Cursor) to analyse docum
 - **Accessibility** - Pattern fills alongside color for WCAG compliance
 
 ### Themes & Appearance
-- **12 curated themes** - Tokyo Night (default), Dracula, Gruvbox, Solarized Dark/Light, GitHub Dark/Light, plus 5 original themes
+- **21 curated themes** - 9 Print & Material light editorial themes, Tokyo Night (default), Dracula, Gruvbox, Solarized Dark/Light, GitHub Dark/Light, plus 5 original themes
 - **Theme-specific typography** - Carefully paired display + body + mono fonts per theme
 - **No CDN required** - Fully self-contained HTML output
 - **Live theme switching** - Built-in theme picker in generated HTML
@@ -165,9 +165,22 @@ Generates a prompt for the LLM to create Mermaid diagram code.
 
 ### Tool 4: `list_themes`
 
-Lists all 12 available themes with their details.
+Lists all 21 available themes with their details.
 
 ## Themes
+
+### Print & Material Themes (9)
+| Theme | Mode | Description |
+|-------|------|-------------|
+| `obsidian_pine` | Light | Studio White paper with obsidian ink and pine accent |
+| `silver_clay` | Light | Brushed Silver chassis with muted clay accent |
+| `swiss_carmine` | Light | Crisp white Zurich grid with black rules and carmine accent |
+| `white_claret` | Light | Editorial white with Newsreader serif and claret accent |
+| `chalk_mulberry` | Light | Editorial white with Fraunces display and deep mulberry |
+| `midnight_bronze` | Light | Cool Platinum surface with midnight navy and cobalt/bronze scales |
+| `civic_spruce` | Light | Civic Stone statutory surface with spruce green |
+| `lilac_cobalt` | Light | Studio Lilac sheet with indigo-black ink and cobalt accent |
+| `glacier_lagoon` | Light | Glacier Mist paper with fjord slate ink and lagoon teal |
 
 ### New Themes (7)
 | Theme | Mode | Description |
@@ -267,7 +280,8 @@ thought_bubble_mcp/
 │   │   └── html_builder.ts         # HTML generation
 │   ├── themes/
 │   │   ├── types.ts                # Theme interfaces
-│   │   ├── definitions.ts          # 12 theme definitions
+│   │   ├── print_material.ts       # 9 Print & Material editorial themes
+│   │   ├── definitions.ts          # 21 theme definitions and registry
 │   │   └── index.ts                # Theme exports
 │   └── prompts/
 │       └── templates.ts            # LLM prompt templates

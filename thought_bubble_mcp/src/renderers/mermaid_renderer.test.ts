@@ -145,4 +145,20 @@ describe('Mermaid Renderer', () => {
       expect(ascii).toContain('Error rendering diagram');
     });
   });
+
+  describe('Print & Material editorial themes', () => {
+    it.each(['swiss_carmine', 'midnight_bronze', 'glacier_lagoon'] as const)(
+      'renders Mermaid flowchart cleanly with %s theme tokens',
+      async (themeId) => {
+        const editorialTheme = getTheme(themeId);
+        const result = await renderMermaidDiagram(
+          'flowchart LR\n  A[Gateway] --> B[Ledger]\n  B --> C[Redis Guard]',
+          editorialTheme
+        );
+        expect(result.success).toBe(true);
+        expect(result.svg).toContain('<svg');
+        expect(result.svg).toContain('var(--bg');
+      }
+    );
+  });
 });
