@@ -95,7 +95,7 @@ export interface ThemeTokens {
   /** Human-readable theme name */
   name: string;
   /** Theme category for grouping in UI */
-  category: 'new' | 'original';
+  category: 'editorial' | 'new' | 'original';
   /** Whether this is a dark or light theme */
   mode: 'dark' | 'light';
   
@@ -119,6 +119,16 @@ export interface ThemeTokens {
  * Theme name literals for type safety
  */
 export type ThemeName = 
+  // Print & Material editorial themes (9)
+  | 'obsidian_pine'
+  | 'silver_clay'
+  | 'swiss_carmine'
+  | 'white_claret'
+  | 'chalk_mulberry'
+  | 'midnight_bronze'
+  | 'civic_spruce'
+  | 'lilac_cobalt'
+  | 'glacier_lagoon'
   // New themes
   | 'tokyo_night'
   | 'dracula'

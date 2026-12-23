@@ -143,3 +143,38 @@ it('labels selected Mermaid sections with their original analysis IDs', async ()
   expect(result.content).toMatchObject([{ text: expect.stringMatching(/^2\. Order submission \(/m) }]);
   expect(result.content).toMatchObject([{ text: expect.stringMatching(/^5\. Refund review \(/m) }]);
 });
+
+it('lists Print & Material themes and generates visualizations with them', async () => {
+  const listRes = await client.callTool({ name: 'list_themes', arguments: {} });
+  const listText = (listRes.content as Array<{ type: string; text: string }>)[0]?.text ?? '';
+  expect(listText).toContain('Print & Material Themes (9)');
+  for (const id of [
+    'obsidian_pine', 'silver_clay', 'swiss_carmine', 'white_claret',
+    'chalk_mulberry', 'midnight_bronze', 'civic_spruce', 'lilac_cobalt', 'glacier_lagoon',
+  ]) {
+    expect(listText).toContain(`(${id})`);
+  }
+
+  const outDir = path.join(workspace, 'editorial-theme');
+  vi.stubEnv('THOUGHT_BUBBLE_WORKSPACE', outDir);
+  const visRes = await client.callTool({
+    name: 'generate_visualization',
+    arguments: {
+      theme: 'midnight_bronze',
+      layout: 'report',
+      selectedSystems: [{
+        id: 1,
+        title: 'Settlement Architecture',
+        description: 'Replay pipeline',
+        diagramType: 'flowchart',
+        mermaidCode: 'flowchart LR\n  A[Ingress] --> B[Ledger]\n  B --> C[Guard]',
+      }],
+    },
+  });
+  expect(visRes.content).toMatchObject([{ text: expect.stringContaining('Theme: Midnight & Bronze') }]);
+  const dir = path.join(outDir, 'test_outputs');
+  const [filename] = await readdir(dir);
+  const html = await readFile(path.join(dir, filename), 'utf8');
+  expect(html).toContain('data-theme="midnight_bronze"');
+  expect(html).toContain('<optgroup label="Print & Material">');
+});

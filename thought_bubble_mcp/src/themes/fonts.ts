@@ -97,7 +97,7 @@ export const fontRegistry: Record<string, FontSource> = {
   },
   'Inter': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap',
   },
   'JetBrains Mono': {
     type: 'google',
@@ -105,7 +105,7 @@ export const fontRegistry: Record<string, FontSource> = {
   },
   'Space Grotesk': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap',
   },
   'IBM Plex Sans': {
     type: 'google',
@@ -113,11 +113,11 @@ export const fontRegistry: Record<string, FontSource> = {
   },
   'IBM Plex Mono': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap',
   },
   'Fraunces': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;600;800&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700;800&display=swap',
   },
   'Source Sans 3': {
     type: 'google',
@@ -137,7 +137,7 @@ export const fontRegistry: Record<string, FontSource> = {
   },
   'Fira Code': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap',
   },
   'Atkinson Hyperlegible Next': {
     type: 'google',
@@ -145,7 +145,7 @@ export const fontRegistry: Record<string, FontSource> = {
   },
   'Plus Jakarta Sans': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
   },
   'Source Serif 4': {
     type: 'google',
@@ -173,7 +173,7 @@ export const fontRegistry: Record<string, FontSource> = {
   },
   'DM Sans': {
     type: 'google',
-    googleUrl: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;400;500;600;700&display=swap',
   },
   'Victor Mono': {
     type: 'google',
@@ -190,6 +190,28 @@ export const fontRegistry: Record<string, FontSource> = {
   'Martian Mono': {
     type: 'google',
     googleUrl: 'https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;700&display=swap',
+  },
+
+  // -- Print & Material Editorial Google Fonts --
+  'Albert Sans': {
+    type: 'google',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;400;500;600;700&display=swap',
+  },
+  'STIX Two Text': {
+    type: 'google',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500;600;700&display=swap',
+  },
+  'Instrument Sans': {
+    type: 'google',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap',
+  },
+  'Mona Sans': {
+    type: 'google',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap',
+  },
+  'Geist Mono': {
+    type: 'google',
+    googleUrl: 'https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap',
   },
 };
 

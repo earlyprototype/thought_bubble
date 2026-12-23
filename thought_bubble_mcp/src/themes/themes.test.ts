@@ -11,14 +11,50 @@ import {
   getThemesByMode,
   themeToCSSVariables,
   themeToCSS,
+  fontRegistry,
   type ThemeName 
 } from './index.js';
 
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace('#', '');
+  return [
+    parseInt(h.slice(0, 2), 16),
+    parseInt(h.slice(2, 4), 16),
+    parseInt(h.slice(4, 6), 16),
+  ];
+}
+
+function relativeLuminance(hex: string): number {
+  const lin = hexToRgb(hex).map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatio(a: string, b: string): number {
+  const l1 = relativeLuminance(a);
+  const l2 = relativeLuminance(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
 describe('Theme System', () => {
   describe('Theme Registry', () => {
-    it('should have exactly 12 themes', () => {
+    it('should have exactly 21 themes', () => {
       const themeNames = getThemeNames();
-      expect(themeNames).toHaveLength(12);
+      expect(themeNames).toHaveLength(21);
+    });
+
+    it('should have 9 Print & Material editorial themes', () => {
+      const editorialThemes = getThemesByCategory('editorial');
+      expect(editorialThemes).toHaveLength(9);
+      const ids = editorialThemes.map(t => t.id);
+      for (const expected of [
+        'obsidian_pine', 'silver_clay', 'swiss_carmine', 'white_claret',
+        'chalk_mulberry', 'midnight_bronze', 'civic_spruce', 'lilac_cobalt', 'glacier_lagoon',
+      ]) {
+        expect(ids).toContain(expected);
+      }
     });
 
     it('should have 7 new themes', () => {
@@ -83,8 +119,28 @@ describe('Theme System', () => {
       for (const [id, theme] of Object.entries(themes)) {
         expect(theme.id).toBe(id);
         expect(theme.name).toBeTruthy();
-        expect(['new', 'original']).toContain(theme.category);
+        expect(['editorial', 'new', 'original']).toContain(theme.category);
         expect(['dark', 'light']).toContain(theme.mode);
+      }
+    });
+
+    it('Print & Material editorial themes enforce crisp non-brown/non-beige grounds, WCAG contrast, and registered fonts', () => {
+      const editorialThemes = getThemesByCategory('editorial');
+      expect(editorialThemes).toHaveLength(9);
+      for (const theme of editorialThemes) {
+        expect(theme.mode).toBe('light');
+        for (const ground of [theme.core.bg, theme.ui.surface]) {
+          const [r, g, b] = hexToRgb(ground);
+          const isAchromatic = r === g && g === b;
+          const isCool = b >= r && b >= g;
+          expect(isAchromatic || isCool, `${theme.id} ground ${ground} must be pure white/grey or cool`).toBe(true);
+        }
+        expect(contrastRatio(theme.core.fg, theme.core.bg)).toBeGreaterThanOrEqual(12.0);
+        expect(contrastRatio(theme.core.accent, theme.core.bg)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(theme.core.muted, theme.core.bg)).toBeGreaterThanOrEqual(4.5);
+        expect(fontRegistry[theme.typography.display.family], `${theme.id} missing display font`).toBeDefined();
+        expect(fontRegistry[theme.typography.body.family], `${theme.id} missing body font`).toBeDefined();
+        expect(fontRegistry[theme.typography.mono.family], `${theme.id} missing mono font`).toBeDefined();
       }
     });
   });

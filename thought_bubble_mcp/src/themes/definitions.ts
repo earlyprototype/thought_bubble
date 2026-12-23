@@ -1,11 +1,36 @@
 /**
  * Theme Definitions for thought_bubble
  * 
- * 12 curated themes: 7 new visually stunning themes + 5 original themes
+ * 21 curated themes: 9 Print & Material editorial themes + 7 new themes + 5 original themes
  * All themes use the unified ThemeTokens interface for consistency.
  */
 
 import type { ThemeTokens, ThemeRegistry, ThemeName } from './types.js';
+import {
+  obsidianPine,
+  silverClay,
+  swissCarmine,
+  whiteClaret,
+  chalkMulberry,
+  midnightBronze,
+  civicSpruce,
+  lilacCobalt,
+  glacierLagoon,
+  printMaterialThemes,
+} from './print_material.js';
+
+export {
+  obsidianPine,
+  silverClay,
+  swissCarmine,
+  whiteClaret,
+  chalkMulberry,
+  midnightBronze,
+  civicSpruce,
+  lilacCobalt,
+  glacierLagoon,
+  printMaterialThemes,
+};
 
 // ============================================================================
 // NEW THEMES (7)
@@ -647,6 +672,16 @@ export const creative: ThemeTokens = {
  * Complete registry of all available themes
  */
 export const themes: ThemeRegistry = {
+  // Print & Material editorial themes (9)
+  obsidian_pine: obsidianPine,
+  silver_clay: silverClay,
+  swiss_carmine: swissCarmine,
+  white_claret: whiteClaret,
+  chalk_mulberry: chalkMulberry,
+  midnight_bronze: midnightBronze,
+  civic_spruce: civicSpruce,
+  lilac_cobalt: lilacCobalt,
+  glacier_lagoon: glacierLagoon,
   // New themes
   tokyo_night: tokyoNight,
   dracula: dracula,
@@ -684,7 +719,7 @@ export function getThemeNames(): ThemeName[] {
 /**
  * Get themes by category
  */
-export function getThemesByCategory(category: 'new' | 'original'): ThemeTokens[] {
+export function getThemesByCategory(category: 'editorial' | 'new' | 'original'): ThemeTokens[] {
   return Object.values(themes).filter(theme => theme.category === category);
 }
 
